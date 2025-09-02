@@ -1,73 +1,38 @@
-# eGovFrame Template Scaffolder
+# eGovFrame Starter Template
 
-eGovFrame(전자정부 표준프레임워크) 개발환경의 템플릿을 활용하여 새로운 프로젝트를 쉽게 생성할 수 있는 VS Code 확장 프로그램입니다.
+eGovFrame(전자정부 표준프레임워크) 템플릿을 기반으로 새로운 프로젝트를 쉽고 빠르게 생성할 수 있는 VS Code 확장 프로그램입니다.
 
-## 기능
+## 주요 기능
 
-- 🚀 **템플릿 기반 프로젝트 생성**: eGovFrame GitHub 저장소의 템플릿을 활용하여 새 프로젝트를 자동으로 생성합니다.
-- 📦 **다양한 템플릿 지원**: Batch, IDE, Configuration, Test, Spring Boot 등 다양한 카테고리의 템플릿을 제공합니다.
-- 🔧 **자동 설정**: 프로젝트명, 패키지명, Java 버전 등을 자동으로 설정합니다.
-- 📋 **템플릿 목록 조회**: 사용 가능한 모든 템플릿을 카테고리별로 정리하여 보여줍니다.
-- 🔄 **자동 새로고침**: GitHub 저장소의 최신 템플릿을 자동으로 동기화합니다.
+- 🚀 **템플릿 기반 프로젝트 생성**: eGovFrame GitHub 저장소에 미리 정의된 템플릿을 Git Clone하여 새 프로젝트를 자동으로 생성합니다.
+- 📂 **다양한 템플릿**: 웹 애플리케이션, 포털, 업무 시스템, Spring Boot 등 다양한 유형의 템플릿을 제공합니다.
+- 🎨 **간편한 UI**: VS Code의 Activity Bar에서 원하는 템플릿을 직관적으로 선택하고 프로젝트를 생성할 수 있습니다.
 
 ## 사용법
 
-### 1. 새 프로젝트 생성
+1.  **eGovFrame 아이콘 클릭**: VS Code의 Activity Bar(좌측 사이드바)에서 eGovFrame 로고 아이콘을 클릭합니다.
+2.  **템플릿 선택**: 생성하고 싶은 템플릿 항목 우측의 **생성(create)** 아이콘을 클릭합니다.
+3.  **프로젝트명 입력**: 생성할 프로젝트의 이름을 입력하고 Enter를 누릅니다.
+4.  **저장 위치 선택**: 프로젝트를 생성할 상위 폴더를 선택합니다.
+5.  **완료**: 잠시 후 선택한 위치에 프로젝트 생성이 완료됩니다.
 
-- **Command Palette**: `Ctrl/Cmd + Shift + P` → `eGovFrame: 새 프로젝트 생성`
-- **Explorer 우클릭**: 폴더에서 우클릭 → `eGovFrame: 새 프로젝트 생성`
-- **Activity Bar**: eGovFrame 아이콘 클릭 → 템플릿 선택 후 생성
-
-### 2. 템플릿 목록 보기
-
-- **Command Palette**: `Ctrl/Cmd + Shift + P` → `eGovFrame: 사용 가능한 템플릿 보기`
-
-### 3. 템플릿 새로고침
-
-- **Command Palette**: `Ctrl/Cmd + Shift + P` → `eGovFrame: 템플릿 새로고침`
-
-## 설정
-
-### Extension Settings
-
-- `egovTemplate.githubRepository`: eGovFrame 개발환경 GitHub 저장소 URL (기본값: `https://github.com/eGovFramework/egovframe-development`)
-- `egovTemplate.defaultBranch`: 기본 브랜치명 (기본값: `main`)
-- `egovTemplate.cacheTemplates`: 템플릿 캐시 사용 여부 (기본값: `true`)
-
-### 설정 변경 방법
-
-1. VS Code 설정 열기: `Ctrl/Cmd + ,`
-2. "egov"로 검색
-3. 원하는 설정 변경
+또는, 명령어 팔레트(`Ctrl/Cmd + Shift + P`)에서 `eGovFrame: 새 프로젝트 생성`을 실행할 수도 있습니다.
 
 ## 지원되는 템플릿
 
-### Batch 처리
-
-- `egovframework.bdev.imp.batch`: Batch 처리 구현 템플릿
-- `egovframework.bdev.imp.batchnature`: Batch Nature 템플릿
-
-### IDE 통합
-
-- `egovframework.bdev.imp.ide`: IDE 통합 도구 템플릿
-
-### 설정 관리
-
-- `egovframework.bdev.imp.confmngt`: 설정 관리 템플릿
-
-### 테스트
-
-- `egovframework.bdev.tst`: 테스트 도구 템플릿
-
-### Spring Boot
-
-- `egovframework.boot.dev.imp.ide`: Spring Boot 기반 IDE 템플릿
+- **Simple Homepage Backend**: 표준프레임워크 심플홈페이지 BackEnd
+- **Simple Homepage Frontend**: 표준프레임워크 심플홈페이지 FrontEnd
+- **Boot Simple Board**: 부트 기반 심플보드
+- **Portal Site**: 표준프레임워크 포털사이트
+- **Enterprise Business**: 표준프레임워크 업무시스템
+- **Simple Board**: 표준프레임워크 심플 게시판
 
 ## 개발 환경 요구사항
 
 - **VS Code**: 1.74.0 이상
-- **Node.js**: 16.x 이상
+- **Git**: 프로젝트 생성을 위해 필요합니다.
 - **Java**: 8 이상 (생성된 프로젝트 실행 시)
+- **Node.js**: 16.x 이상 (확장 프로그램 개발 시)
 
 ## 개발 및 빌드
 
@@ -75,51 +40,38 @@ eGovFrame(전자정부 표준프레임워크) 개발환경의 템플릿을 활�
 
 ```bash
 # 의존성 설치
-npm install
+pnpm install
 
-# 개발 모드 실행
-npm run watch
+# 개발 모드 실행 (파일 변경 감지)
+pnpm run watch
 
-# 확장 프로그램 테스트 (F5 키)
+# 확장 프로그램 디버깅 (F5 키)
 ```
 
 ### 빌드 및 패키징
 
 ```bash
 # 컴파일
-npm run compile
+pnpm run compile
 
 # 린트 체크
-npm run lint
-
-# 테스트 실행
-npm run test
+pnpm run lint
 
 # VSIX 패키지 생성
-npm run package
+pnpm run package
 ```
 
 ## 문제 해결
 
-### 템플릿을 불러올 수 없는 경우
-
-1. 인터넷 연결 상태를 확인하세요.
-2. GitHub 저장소 URL이 올바른지 확인하세요.
-3. 템플릿 새로고침을 시도해보세요.
-
 ### 프로젝트 생성이 실패하는 경우
 
-1. 대상 폴더에 쓰기 권한이 있는지 확인하세요.
-2. 프로젝트명이 올바른 형식인지 확인하세요.
-3. 디스크 공간이 충분한지 확인하세요.
+1.  `Git`이 시스템에 설치되어 있고, PATH에 등록되어 있는지 확인하세요.
+2.  대상 폴더에 쓰기 권한이 있는지 확인하세요.
+3.  인터넷 연결이 안정적인지 확인하세요.
 
-## 라이센스
+## 라이선스
 
-이 프로젝트는 Apache 2.0 라이센스 하에 배포됩니다.
-
-## 기여
-
-버그 리포트, 기능 요청, 코드 기여를 환영합니다!
+이 프로젝트는 [MIT License](LICENSE) 하에 배포됩니다.
 
 ## 관련 링크
 
