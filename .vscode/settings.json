@@ -1,0 +1,19 @@
+{
+  "editor.insertSpaces": true,
+  "editor.tabSize": 4,
+  "typescript.preferences.includePackageJsonAutoImports": "off",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "eslint.enable": true,
+  "eslint.validate": ["typescript"],
+  "files.exclude": {
+    "out": false,
+    "node_modules": true,
+    ".vscode-test": true
+  },
+  "search.exclude": {
+    "out": true,
+    "node_modules": true,
+    ".vscode-test": true
+  },
+  "typescript.tsc.autoDetect": "off"
+}

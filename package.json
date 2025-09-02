@@ -1,0 +1,114 @@
+{
+  "name": "egov-template-scaffolder",
+  "displayName": "eGovFrame Starter Template",
+  "description": "eGovFrame 스타터 템플릿",
+  "version": "1.0.0",
+  "repository": "https://github.com/cwJohnPark/egovframe-vscode-extension",
+  "publisher": "egov-framework",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other",
+    "Snippets",
+    "Extension Packs"
+  ],
+  "keywords": [
+    "egov",
+    "egovframe",
+    "template",
+    "scaffolding",
+    "java",
+    "spring"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "egovTemplate.createProject",
+        "title": "eGovFrame: 새 프로젝트 생성",
+        "category": "eGovFrame"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "when": "explorerResourceIsFolder",
+          "command": "egovTemplate.createProject",
+          "group": "egovframe@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "egovTemplate.createProject"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "egovTemplates",
+          "name": "eGovFrame 템플릿",
+          "when": "workspaceFolder"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "egovframe-explorer",
+          "title": "eGovFrame",
+          "icon": "$(library)"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "eGovFrame Template Scaffolder",
+      "properties": {
+        "egovTemplate.githubRepository": {
+          "type": "string",
+          "default": "https://github.com/eGovFramework/egovframe-development",
+          "description": "eGovFrame 개발환경 GitHub 저장소 URL"
+        },
+        "egovTemplate.defaultBranch": {
+          "type": "string",
+          "default": "main",
+          "description": "기본 브랜치명"
+        },
+        "egovTemplate.cacheTemplates": {
+          "type": "boolean",
+          "default": true,
+          "description": "템플릿 캐시 사용 여부"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "pnpm run compile && pnpm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "@vscode/test-electron": "^2.2.0",
+    "@vscode/vsce": "^2.15.0",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "@types/unzipper": "^0.10.11",
+    "axios": "^1.6.0",
+    "fs-extra": "^11.1.0",
+    "jszip": "^3.10.1",
+    "simple-git": "^3.20.0",
+    "unzipper": "^0.12.3"
+  }
+}
